@@ -1,0 +1,24 @@
+__pycache__/
+output/
+assets/textures/*/_raw/
+unity/logs/
+third_party/
+unity/BackroomsHDRP/Library/
+unity/BackroomsHDRP/Temp/
+unity/BackroomsHDRP/Logs/
+unity/BackroomsHDRP/UserSettings/
+unity/BackroomsHDRP/Packages/com.unity.formats.usd/
+unity/BackroomsHDRP/Assets/Maps/
+unity/BackroomsHDRP/Assets/StreamingAssets/
+unity/BackroomsHDRP/Assets/Scenes/
+unity/BuildHDRP/
+unity/*/*.csproj
+unity/*/*.sln
+unity/*/*.slnx
+unity/*/.vsconfig
+unity/BackroomsHDRP/Assets/maskMap*
+# Local tool that generated blender/map_builder.blend; the project file is what is tracked
+src/blender_build.py
+*.blend1
+# Design notes, logs, reports and results are kept locally only
+docs/
