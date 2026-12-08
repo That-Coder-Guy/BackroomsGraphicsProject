@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stock MarkovJunior approximation for a 121 x 121 x 1 grid. Room selection uses uniform matches, not equal room-size groups. Scattered lamps run until no matches remain. Output is a raw cell layout; Roblox connectivity filtering, ceiling heights and rendering are separate. -->
 <sequence values="WFAPLDGHSTRMNBUCOKJEY" symmetry="(xy)">
   <union symbol="b" values="FO" />
   <union symbol="c" values="CP" />

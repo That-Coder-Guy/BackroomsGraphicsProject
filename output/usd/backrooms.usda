@@ -1,0 +1,178 @@
+#usda 1.0
+(
+    defaultPrim = "Backrooms"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Backrooms" (
+    variants = {
+        string map = "markov_121_101"
+    }
+    prepend variantSets = "map"
+)
+{
+    variantSet "map" = {
+        "dfs_121_101" {
+            def "Map" (
+                prepend payload = @./dfs_121_101/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_121_102" {
+            def "Map" (
+                prepend payload = @./dfs_121_102/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_121_103" {
+            def "Map" (
+                prepend payload = @./dfs_121_103/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_121_104" {
+            def "Map" (
+                prepend payload = @./dfs_121_104/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_121_105" {
+            def "Map" (
+                prepend payload = @./dfs_121_105/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_200_101" {
+            def "Map" (
+                prepend payload = @./dfs_200_101/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_200_102" {
+            def "Map" (
+                prepend payload = @./dfs_200_102/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_200_103" {
+            def "Map" (
+                prepend payload = @./dfs_200_103/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_200_104" {
+            def "Map" (
+                prepend payload = @./dfs_200_104/map.usda@
+            )
+            {
+            }
+
+        }
+        "dfs_200_105" {
+            def "Map" (
+                prepend payload = @./dfs_200_105/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_121_101" {
+            def "Map" (
+                prepend payload = @./markov_121_101/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_121_102" {
+            def "Map" (
+                prepend payload = @./markov_121_102/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_121_103" {
+            def "Map" (
+                prepend payload = @./markov_121_103/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_121_104" {
+            def "Map" (
+                prepend payload = @./markov_121_104/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_121_105" {
+            def "Map" (
+                prepend payload = @./markov_121_105/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_200_101" {
+            def "Map" (
+                prepend payload = @./markov_200_101/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_200_102" {
+            def "Map" (
+                prepend payload = @./markov_200_102/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_200_103" {
+            def "Map" (
+                prepend payload = @./markov_200_103/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_200_104" {
+            def "Map" (
+                prepend payload = @./markov_200_104/map.usda@
+            )
+            {
+            }
+
+        }
+        "markov_200_105" {
+            def "Map" (
+                prepend payload = @./markov_200_105/map.usda@
+            )
+            {
+            }
+
+        }
+    }
+}
+

@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Map"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Map" (
+    customData = {
+        string map = "dfs_121_102"
+    }
+)
+{
+    def Xform "Interior" (
+        variants = {
+            string display = "textured"
+        }
+        prepend variantSets = "display"
+    )
+    {
+        variantSet "display" = {
+            "materials" (
+                prepend references = [
+                    @./materials_view.usdc@</Interior>,
+                    @./interior.usdc@
+                ]
+            ) {
+
+            }
+            "textured" (
+                prepend references = @./interior.usdc@
+            ) {
+
+            }
+        }
+    }
+}
+

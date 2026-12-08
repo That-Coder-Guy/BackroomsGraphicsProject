@@ -9,16 +9,12 @@ from collections import deque
 import numpy
 from PIL import Image
 
-# ---- Settings ----
+# Global Variables
 
 # Set BLENDER_EXE or UNITY_EXE if the tools are installed somewhere else
 blender_executable = os.environ.get("BLENDER_EXE", r"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe")
 unity_executable = os.environ.get("UNITY_EXE", r"C:\Program Files\Unity\Hub\Editor\6000.0.83f1\Editor\Unity.exe")
-# Blender's own Python, which includes the OpenUSD library (used by src/compose_usd.py)
 blender_python = os.path.join(os.path.dirname(blender_executable), "4.2", "python", "bin", "python.exe")
-
-# Paths are relative to the repository root, where every command runs. The ones given to Blender,
-# Unity and the player are made absolute, because those programs work in their own folders.
 output_directory = "output"
 usd_directory = "output/usd"
 blender_project = "blender/map_builder.blend"   # the map generator
@@ -35,14 +31,12 @@ lighting = ("HDRP with DX12 ray-traced global illumination (1 bounce) and ambien
             "1 bounce), ray-traced GI off")
 map_tags = [f"{generator}_{size}_{seed}"
             for size in (121, 200) for generator in ("dfs", "markov") for seed in range(101, 106)]
-# Maps that also get a baked lighting scene, which walk mode shows with the V key. Baking takes a few
-# minutes per map, so only one map of each generator is baked.
 baked_maps = ["dfs_121_101", "markov_121_101"]
-route_legs = 3              # the camera walks this many legs through a map
-route_leg_cells = (50, 90)  # each leg is between this many cells long
+route_legs = 3
+route_leg_cells = (50, 90)
 
 
-# ---- Step 1: USD export, composition and copy into Unity ----
+# Functions
 
 def export_usd(tag):
     """Make sure output/usd/<tag>/interior.usdc is up to date with its points file; returns where it came from."""
@@ -87,16 +81,12 @@ def copy_palette():
     """Copy the material view's palette (palette.usda and its textures) into the Unity project."""
     shutil.copyfile(f"{usd_directory}/palette.usda", f"{maps_directory}/palette.usda")
     shutil.copytree(f"{usd_directory}/palette", f"{maps_directory}/palette", dirs_exist_ok=True)
-    # Unity's USD importer copies each palette texture into the map folder it imports and the
-    # materials use those copies, so refresh them too (same names, so the links stay)
     for texture in os.listdir(f"{usd_directory}/palette"):
         for tag in os.listdir(maps_directory):
             copy = f"{maps_directory}/{tag}/{texture}"
             if os.path.exists(copy):
                 shutil.copyfile(f"{usd_directory}/palette/{texture}", copy)
 
-
-# ---- Step 2: camera route and light positions (read by the Unity player) ----
 
 def reachable_cells(start, open_cells):
     """Breadth-first search: {cell: (distance, previous_cell)} for every cell reachable from start."""
@@ -160,9 +150,6 @@ def save_player_files(tag):
     json.dump({"flat": flat}, open(f"{streaming_directory}/{tag}_lights.json", "w"))
 
 
-# ---- Step 3: texture effects the USD import loses ----
-
-
 texture_packs = ["dirty_carpet", "ceiling_interior", "plastered_wall", "concrete_wall_007", "coated_pine"]
 # Height range in meters per pack: the Scale of Blender's Displacement node. Concrete has none.
 height_range = {
@@ -219,8 +206,6 @@ def write_texture_effects():
             print(f"texture effects: {pack}_{kind}.png written", flush=True)
 
 
-# ---- Step 4: Unity import, scenes, baking and player build ----
-
 def run_unity(method, extra_arguments=(), graphics=False):
     """Run one editor method (e.g. MapBuilder.ImportAll) in Unity without a window.
 
@@ -241,8 +226,6 @@ def patch_usd_package():
     if not os.path.exists(f"{unity_project}/Packages/com.unity.formats.usd"):
         subprocess.run([sys.executable, "unity/patch_usd_package.py"], check=True)
 
-
-# ---- Step 5: benchmark ----
 
 def run_player(scene):
     """Run the built player on one map scene at 1920x1080 and return its result dictionary.
@@ -299,7 +282,7 @@ def write_report():
         file.write("\n".join(lines) + "\n")
 
 
-# ---- Main ----
+# Main Code
 
 if __name__ == "__main__":
     # Stop early, with the fix, if a tool is not where the settings say

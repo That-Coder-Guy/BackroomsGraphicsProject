@@ -59,6 +59,7 @@ public class BenchmarkRunner : MonoBehaviour
         route = new Vector3[flat.Length / 2];
         for (int i = 0; i < route.Length; i++) route[i] = MapToWorld(flat[2 * i], flat[2 * i + 1]);
         transform.position = route[0];
+        shotPoint = FindShotPoint();
 
         if (spawnFixtureLights) SpawnFixtureLights();
         FindDisplays();
@@ -154,7 +155,7 @@ public class BenchmarkRunner : MonoBehaviour
     }
 
     Vector3[] route;
-    int segment;
+    int segment, shotPoint;
     float elapsed;
     bool shotTaken;
     // Frames left out of the statistics, because the screenshot stalls a few
@@ -185,9 +186,8 @@ public class BenchmarkRunner : MonoBehaviour
         }
         skipFrames--;
 
-        // One screenshot after 6 s, on a straight stretch
-        bool straight = segment + 4 < route.Length && (route[segment + 4] - route[segment]).magnitude > 7.5f;
-        if (shotPath != null && !shotTaken && elapsed > 6f && straight)
+        // One screenshot, at the route point picked by FindShotPoint
+        if (shotPath != null && !shotTaken && segment >= shotPoint)
         {
             ScreenCapture.CaptureScreenshot(shotPath);
             shotTaken = true;
@@ -205,15 +205,43 @@ public class BenchmarkRunner : MonoBehaviour
     }
 
     /// <summary>
+    /// Picks the route point where the screenshot is taken, the middle of the longest straight stretch
+    /// of the route. By the middle the camera has finished turning into the stretch and still has open
+    /// floor ahead. A place on the route is the same in every run, unlike a time, so a map's real-time
+    /// and baked screenshots show the same view. Stretches whose middle comes before the warm-up ends
+    /// are left out.
+    /// </summary>
+    /// <returns>The index of the route point, or 0 when no stretch qualifies.</returns>
+    int FindShotPoint()
+    {
+        int best = 0, bestLength = 0, start = 0;
+        for (int i = 1; i < route.Length; i++)
+        {
+            bool turnsHere = i + 1 == route.Length || Vector3.Angle(route[i] - route[i - 1], route[i + 1] - route[i]) > 1f;
+            if (!turnsHere) continue;
+            int middle = (start + i) / 2;
+            float secondsToMiddle = (route[1] - route[0]).magnitude * middle / Speed;
+            if (i - start > bestLength && secondsToMiddle >= Warmup) { best = middle; bestLength = i - start; }
+            start = i;
+        }
+        return best;
+    }
+
+    /// <summary>
     /// Works out the frame-rate statistics of the run, writes them with the render counters and
     /// ray-tracing settings to the -out file as JSON, and quits. The 1% and 0.1% lows come from the
     /// 99th and 99.9th percentile frame times. The graphics API and ray-tracing fields prove that ray
-    /// tracing really ran, because HDRP falls back to screen space without saying so.
+    /// tracing really ran, because HDRP falls back to screen space without saying so. Every frame's
+    /// time and GPU time are also written in the order they were recorded, with their quartiles and
+    /// 95th and 99th percentiles in milliseconds.
     /// </summary>
     void Finish()
     {
         if (frameMs.Count == 0) frameMs.Add(Time.unscaledDeltaTime * 1000f);
+        var frameTimesInOrder = frameMs.ToArray();
+        var gpuTimesInOrder = gpuMs.ToArray();
         frameMs.Sort();
+        gpuMs.Sort();
         int n = frameMs.Count, hitches = 0;
         float sum = 0f, gpuSum = 0f;
         foreach (var ms in frameMs) { sum += ms; if (ms > 100f) hitches++; }
@@ -248,9 +276,34 @@ public class BenchmarkRunner : MonoBehaviour
             aoRayTraced = AoRayTraced(),
             areaLights = fixtureLights.Count,
             antialiasing = GetComponent<HDAdditionalCameraData>().antialiasing.ToString(),
+            frameMsMean = sum / n,
+            frameMsP25 = Percentile(frameMs, 0.25f),
+            frameMsMedian = Percentile(frameMs, 0.5f),
+            frameMsP75 = Percentile(frameMs, 0.75f),
+            frameMsP95 = Percentile(frameMs, 0.95f),
+            frameMsP99 = Percentile(frameMs, 0.99f),
+            gpuMsP25 = Percentile(gpuMs, 0.25f),
+            gpuMsMedian = Percentile(gpuMs, 0.5f),
+            gpuMsP75 = Percentile(gpuMs, 0.75f),
+            gpuMsP95 = Percentile(gpuMs, 0.95f),
+            gpuMsP99 = Percentile(gpuMs, 0.99f),
+            frameTimesMs = frameTimesInOrder,
+            gpuTimesMs = gpuTimesInOrder,
         };
         File.WriteAllText(outPath, JsonUtility.ToJson(result, true));
         Application.Quit();
+    }
+
+    /// <summary>
+    /// Reads a percentile from a sorted list of times.
+    /// </summary>
+    /// <param name="sorted">The times, sorted from shortest to longest.</param>
+    /// <param name="fraction">The percentile as a fraction, such as 0.95 for the 95th percentile.</param>
+    /// <returns>The time at that percentile, or 0 when the list is empty.</returns>
+    static float Percentile(List<float> sorted, float fraction)
+    {
+        if (sorted.Count == 0) return 0f;
+        return sorted[Mathf.Min(sorted.Count - 1, (int)(sorted.Count * fraction))];
     }
 
     /// <summary>
@@ -283,6 +336,9 @@ public class BenchmarkRunner : MonoBehaviour
         public bool gpuSupportsRayTracing, hdrpAssetRayTracing, aoRayTraced;
         public int frames, frameCap, hitchesOver100ms, drawCalls, setPassCalls, batches, areaLights;
         public float avgFps, medianFps, lowFps1pct, lowFps01pct, gpuFrameMs, estGpuLimitedFps, gfxDriverMemoryMB;
+        public float frameMsMean, frameMsP25, frameMsMedian, frameMsP75, frameMsP95, frameMsP99;
+        public float gpuMsP25, gpuMsMedian, gpuMsP75, gpuMsP95, gpuMsP99;
+        public float[] frameTimesMs, gpuTimesMs;
         public long triangles, vertices;
     }
 

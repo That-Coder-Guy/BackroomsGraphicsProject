@@ -1,0 +1,445 @@
+#usda 1.0
+(
+    defaultPrim = "Palette"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Scope "Palette"
+{
+    def Material "id_Carpet_200x200"
+    {
+        token outputs:surface.connect = </Palette/id_Carpet_200x200/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Carpet_200x200.png@
+            float2 inputs:st.connect = </Palette/id_Carpet_200x200/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Carpet_200x200/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Carpet_200x200/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Ceiling_200x200"
+    {
+        token outputs:surface.connect = </Palette/id_Ceiling_200x200/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Ceiling_200x200.png@
+            float2 inputs:st.connect = </Palette/id_Ceiling_200x200/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Ceiling_200x200/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Ceiling_200x200/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Concrete_100x100"
+    {
+        token outputs:surface.connect = </Palette/id_Concrete_100x100/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Concrete_100x100.png@
+            float2 inputs:st.connect = </Palette/id_Concrete_100x100/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Concrete_100x100/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Concrete_100x100/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Concrete_300x100"
+    {
+        token outputs:surface.connect = </Palette/id_Concrete_300x100/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Concrete_300x100.png@
+            float2 inputs:st.connect = </Palette/id_Concrete_300x100/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Concrete_300x100/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Concrete_300x100/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Light_120x60"
+    {
+        token outputs:surface.connect = </Palette/id_Light_120x60/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Light_120x60.png@
+            float2 inputs:st.connect = </Palette/id_Light_120x60/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Light_120x60/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Light_120x60/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_LightFrame_5x72"
+    {
+        token outputs:surface.connect = </Palette/id_LightFrame_5x72/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_LightFrame_5x72.png@
+            float2 inputs:st.connect = </Palette/id_LightFrame_5x72/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_LightFrame_5x72/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_LightFrame_5x72/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_LightFrame_5x132"
+    {
+        token outputs:surface.connect = </Palette/id_LightFrame_5x132/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_LightFrame_5x132.png@
+            float2 inputs:st.connect = </Palette/id_LightFrame_5x132/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_LightFrame_5x132/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_LightFrame_5x132/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_LightFrame_132x72"
+    {
+        token outputs:surface.connect = </Palette/id_LightFrame_132x72/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_LightFrame_132x72.png@
+            float2 inputs:st.connect = </Palette/id_LightFrame_132x72/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_LightFrame_132x72/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_LightFrame_132x72/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Plaster_200x300"
+    {
+        token outputs:surface.connect = </Palette/id_Plaster_200x300/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Plaster_200x300.png@
+            float2 inputs:st.connect = </Palette/id_Plaster_200x300/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Plaster_200x300/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Plaster_200x300/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_4x4"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_4x4/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_4x4.png@
+            float2 inputs:st.connect = </Palette/id_Trim_4x4/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_4x4/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_4x4/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_4x196"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_4x196/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_4x196.png@
+            float2 inputs:st.connect = </Palette/id_Trim_4x196/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_4x196/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_4x196/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_4x200"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_4x200/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_4x200.png@
+            float2 inputs:st.connect = </Palette/id_Trim_4x200/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_4x200/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_4x200/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_15x4"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_15x4/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_15x4.png@
+            float2 inputs:st.connect = </Palette/id_Trim_15x4/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_15x4/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_15x4/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_15x196"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_15x196/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_15x196.png@
+            float2 inputs:st.connect = </Palette/id_Trim_15x196/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_15x196/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_15x196/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+
+    def Material "id_Trim_15x200"
+    {
+        token outputs:surface.connect = </Palette/id_Trim_15x200/Surface.outputs:surface>
+
+        def Shader "TextureCoordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+
+        def Shader "Texture"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @./palette/id_Trim_15x200.png@
+            float2 inputs:st.connect = </Palette/id_Trim_15x200/TextureCoordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Palette/id_Trim_15x200/Texture.outputs:rgb>
+            color3f inputs:emissiveColor.connect = </Palette/id_Trim_15x200/Texture.outputs:rgb>
+            float inputs:roughness = 0.9
+            token outputs:surface
+        }
+    }
+}
+

@@ -1,5 +1,7 @@
 __pycache__/
-output/
+# Generated output stays local, except the composed OpenUSD stage
+output/*
+!output/usd/
 assets/textures/*/_raw/
 unity/logs/
 third_party/
@@ -8,9 +10,29 @@ unity/BackroomsHDRP/Temp/
 unity/BackroomsHDRP/Logs/
 unity/BackroomsHDRP/UserSettings/
 unity/BackroomsHDRP/Packages/com.unity.formats.usd/
-unity/BackroomsHDRP/Assets/Maps/
-unity/BackroomsHDRP/Assets/StreamingAssets/
-unity/BackroomsHDRP/Assets/Scenes/
+# Imported maps are large, so only the two baked maps and their scenes are tracked
+unity/BackroomsHDRP/Assets/Maps/*
+!unity/BackroomsHDRP/Assets/Maps/dfs_121_101/
+!unity/BackroomsHDRP/Assets/Maps/dfs_121_101.meta
+!unity/BackroomsHDRP/Assets/Maps/markov_121_101/
+!unity/BackroomsHDRP/Assets/Maps/markov_121_101.meta
+!unity/BackroomsHDRP/Assets/Maps/texture_effects/
+!unity/BackroomsHDRP/Assets/Maps/texture_effects.meta
+# Parts of the tracked maps that no scene uses
+unity/BackroomsHDRP/Assets/Maps/*/textures/
+unity/BackroomsHDRP/Assets/Maps/*/textures.meta
+unity/BackroomsHDRP/Assets/Maps/*/*.usd*
+unity/BackroomsHDRP/Assets/Maps/*/route.json*
+unity/BackroomsHDRP/Assets/Maps/*/*_rough.png*
+unity/BackroomsHDRP/Assets/Maps/dfs_121_101/id_Concrete_*
+# Camera routes and light positions of the tracked maps only
+unity/BackroomsHDRP/Assets/StreamingAssets/*
+!unity/BackroomsHDRP/Assets/StreamingAssets/dfs_121_101_*
+!unity/BackroomsHDRP/Assets/StreamingAssets/markov_121_101_*
+unity/BackroomsHDRP/Assets/Scenes/*
+!unity/BackroomsHDRP/Assets/Scenes/Boot.unity*
+!unity/BackroomsHDRP/Assets/Scenes/dfs_121_101*
+!unity/BackroomsHDRP/Assets/Scenes/markov_121_101*
 unity/BuildHDRP/
 unity/*/*.csproj
 unity/*/*.sln
