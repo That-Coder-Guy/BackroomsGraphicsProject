@@ -44,3 +44,6 @@ src/blender_build.py
 *.blend1
 # Design notes, logs, reports and results are kept locally only
 docs/
+# Only the report PDF is tracked, and its Word file, figures and chart data stay local
+report/*
+!report/REPORT.pdf
