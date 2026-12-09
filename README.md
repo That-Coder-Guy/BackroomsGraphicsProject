@@ -67,7 +67,7 @@ Blender's Python (`Blender 4.2/4.2/python/bin/python.exe`).
 The composed stage in `output/usd/` is tracked with all 20 maps, so it can be opened and checked
 without running the pipeline. The rest of `output/` is not tracked.
 
-**Walk a map:** `unity/BuildHDRP/Backrooms.exe -map markov_121_101 -walk` (mouse and WASD,
+**Walk a map:** `.\unity\BuildHDRP\Backrooms.exe -map markov_121_101 -walk` (mouse and WASD,
 Shift runs, **V** textured / material view / baked lighting, **O** overhead, Esc quits). Without `-walk` the
 player runs the automated benchmark route instead.
 
